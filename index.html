@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autonomous AI Appointment Setter | OrionPulse AI Workforce</title>
+  
+  <!-- SEO & Social Metadata -->
+  <meta name="description" content="OrionPulse AI Appointment Setter: Autonomous B2B meeting booking, prospect qualification, objections handling, and calendar orchestration for modern growth teams.">
+  <link rel="canonical" href="https://orionpulse.co.in/agents/appointment-setter">
+  <meta property="og:title" content="AI Appointment Setter | OrionPulse AI Workforce">
+  <meta property="og:description" content="Autonomous outbound/inbound B2B scheduling agent with qualification scoring and objection handling.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Appointment Setter | OrionPulse AI Workforce">
+
+  <!-- Fonts & CDN Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* -------------------------------------------------------------------------- */
+    /* 1. CSS RESET & VARIABLE SYSTEM                                             */
+    /* -------------------------------------------------------------------------- */
+    :root {
+      --bg-dark: #05070B;
+      --bg-card: rgba(13, 18, 28, 0.7);
+      --bg-card-hover: rgba(20, 27, 41, 0.85);
+      --bg-glass: rgba(255, 255, 255, 0.03);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-bright: rgba(0, 71, 255, 0.4);
+      
+      --accent-blue: #0047FF;
+      --accent-glow: rgba(0, 71, 255, 0.35);
+      --accent-cyan: #00F0FF;
+      
+      --text-main: #F3F5F8;
+      --text-muted: #8E99A8;
+      --text-dark: #4A5568;
+      
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+
+      --font-heading: 'Syne', -apple-system, sans-serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      
+      --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 71, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(0, 240, 255, 0.08) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+
+    /* Typography Utilities */
+    h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.02em; }
+    .text-gradient { background: linear-gradient(135deg, #FFFFFF 0%, #A5C2FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .text-blue { color: var(--accent-blue); }
+    .text-muted { color: var(--text-muted); }
+
+    /* -------------------------------------------------------------------------- */
+    /* 2. LAYOUT COMPONENTS                                                       */
+    /* -------------------------------------------------------------------------- */
+    .app-container {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+    }
+
+    /* Ecosystem Global Header */
+    header.eco-header {
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(5, 7, 11, 0.8);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0 2rem;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    .brand-name {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .eco-badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      background: rgba(0, 71, 255, 0.15);
+      border: 1px solid var(--border-bright);
+      border-radius: 12px;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    nav.eco-nav {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav.eco-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition-fast);
+    }
+
+    nav.eco-nav a:hover, nav.eco-nav a.active {
+      color: var(--text-main);
+    }
+
+    .system-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-glass);
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    /* Main Content Area */
+    main.main-workspace {
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 2rem;
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /* 3. HERO & AGENT IDENTITY                                                   */
+    /* -------------------------------------------------------------------------- */
+    .agent-hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      padding: 2.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .agent-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 4px; height: 100%;
+      background: linear-gradient(180deg, var(--accent-blue), var(--accent-cyan));
+    }
+
+    .agent-title-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .agent-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .agent-hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.1;
+    }
+
+    .agent-hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: white;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: #1a5cff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 25px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-glass);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /* 4. ONBOARDING & CONFIGURATION FORM                                         */
+    /* -------------------------------------------------------------------------- */
+    .config-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .form-header {
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-control {
+      background: rgba(5, 7, 11, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E99A8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1em;
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /* 5. DYNAMIC AGENT WORKSPACE                                                 */
+    /* -------------------------------------------------------------------------- */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr 340px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    /* Column 1: Context & Intelligence */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .panel-header {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .intel-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .intel-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.85rem;
+      padding: 8px;
+      background: var(--bg-glass);
+      border-radius: 6px;
+      border-left: 2px solid var(--accent-blue);
+    }
+
+    .intel-label { color: var(--text-muted); font-size: 0.75rem; }
+    .intel-value { font-weight: 600; color: var(--text-main); }
+
+    /* Column 2: Live Execution & Pipeline */
+    .main-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Operational Status Bar */
+    .execution-status-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-stage-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border-color);
+      border-top: 2px solid var(--accent-cyan);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* Leads Table Area */
+    .leads-table-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .data-table th {
+      background: rgba(255, 255, 255, 0.02);
+      padding: 12px 16px;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-color);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+
+    .data-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    .data-table tr:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .score-high { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .score-mid { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.3); }
+
+    .status-pill {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .pill-scheduled { background: rgba(0, 240, 255, 0.15); color: var(--accent-cyan); }
+    .pill-engaging { background: rgba(0, 71, 255, 0.15); color: #82aaff; }
+    .pill-qualified { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+
+    /* Column 3: Live Reasoning & Activity Console */
+    .console-card {
+      background: #020305;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+    }
+
+    .console-header {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .console-logs {
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-grow: 1;
+    }
+
+    .log-entry {
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .log-entry .time { color: var(--text-dark); margin-right: 6px; }
+    .log-entry.info { color: #A5C2FF; }
+    .log-entry.success { color: var(--success); }
+    .log-entry.reasoning { color: var(--warning); font-style: italic; }
+
+    /* -------------------------------------------------------------------------- */
+    /* 6. ECOSYSTEM AGENT NETWORK & HANDOFF                                      */
+    /* -------------------------------------------------------------------------- */
+    .network-section {
+      margin-top: 3rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 2rem;
+    }
+
+    .network-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .agent-node-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition-fast);
+    }
+
+    .agent-node-card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-2px);
+    }
+
+    .node-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-glass);
+      display: grid;
+      place-items: center;
+      color: var(--accent-cyan);
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /* 7. FOOTER                                                                 */
+    /* -------------------------------------------------------------------------- */
+    footer.eco-footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-dark);
+      font-size: 0.85rem;
+      background: rgba(5, 7, 11, 0.95);
+      margin-top: 4rem;
+    }
+
+    /* Responsive Breakdown */
+    @media (max-width: 1024px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .agent-hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- ======================================================================== -->
+  <!-- GLOBAL HEADER                                                            -->
+  <!-- ======================================================================== -->
+  <header class="eco-header">
+    <div class="brand-group">
+      <div class="brand-logo"><i class="fa-solid fa-bolt"></i></div>
+      <div class="brand-name">OrionPulse</div>
+      <span class="eco-badge">Workforce OS</span>
+    </div>
+    <nav class="eco-nav">
+      <a href="#" class="active">Agent Workspace</a>
+      <a href="#network">Agent Network</a>
+      <a href="#governance">Human-in-Loop</a>
+      <a href="#analytics">Metrics</a>
+    </nav>
+    <div class="system-status">
+      <span class="status-dot"></span>
+      <span>Ecosystem Active (1/100 Node)</span>
+    </div>
+  </header>
+
+  <!-- ======================================================================== -->
+  <!-- MAIN WORKSPACE                                                           -->
+  <!-- ======================================================================== -->
+  <main class="main-workspace">
+
+    <!-- HERO SECTION -->
+    <section class="agent-hero">
+      <div class="agent-title-area">
+        <span class="agent-tag">Autonomous Outbound & Inbound Scheduling Node</span>
+        <h1 class="text-gradient">AI Appointment Setter Agent</h1>
+        <p>Continuous prospect qualification, contextual objection handling, calendar orchestration, and CRM sync. Turning raw leads into high-intent sales conversations automatically.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="triggerAgentRun()">
+          <i class="fa-solid fa-play"></i> Run Agent
+        </button>
+        <button class="btn btn-secondary" onclick="scrollToConfig()">
+          <i class="fa-solid fa-sliders"></i> Parameters
+        </button>
+      </div>
+    </section>
+
+    <!-- ONBOARDING & CONFIGURATION PANEL -->
+    <section class="config-card" id="config-panel">
+      <div class="form-header">
+        <div>
+          <h3>Agent Operational Parameters</h3>
+          <p class="text-muted" style="font-size:0.85rem;">Specify target ICP parameters and calendar rules for autonomous scheduling.</p>
+        </div>
+        <span class="score-badge score-high"><i class="fa-solid fa-shield-halved"></i> Production Ready</span>
+      </div>
+      
+      <form id="agent-form" onsubmit="event.preventDefault(); triggerAgentRun();">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Target ICP / Industry</label>
+            <input type="text" id="target-icp" class="form-control" value="B2B SaaS / Enterprise IT Solutions">
+          </div>
+          <div class="form-group">
+            <label>Qualification Threshold Score</label>
+            <s
